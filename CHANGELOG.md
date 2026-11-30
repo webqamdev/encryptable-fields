@@ -2,6 +2,10 @@
 
 All notable changes to `encryptable-fields` will be documented in this file
 
+## 3.2.1 - 2026-11-30
+
+- Fix hashed and encrypted `Unique` / `Exists` rules ignoring their flag since Laravel 13.43 (rule query conditions)
+
 ## 3.2.0 - 2026-06-01
 
 - Laravel 13 compatibility
