@@ -26,4 +26,17 @@ trait Encrypted
     {
         return parent::__toString().',is_encrypted,1';
     }
+
+    /**
+     * Get the query conditions used by the presence verifier.
+     *
+     * Since Laravel 13.43, the validator reads the conditions from the rule object
+     * instead of parsing its string form, which drops the `is_encrypted` flag appended by __toString().
+     *
+     * @return array<array-key, mixed>
+     */
+    public function queryConditions(): array
+    {
+        return [...parent::queryConditions(), 'is_encrypted' => 1];
+    }
 }

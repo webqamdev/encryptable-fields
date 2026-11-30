@@ -26,6 +26,14 @@ class ValidationTest extends TestCase
         $this->assertTrue(Validator::make(['name' => 'holmes'], ['name' => new ExistsHashed(User::class, 'firstname')])->passes());
     }
 
+    public function test_hashed_rules_with_query_conditions(): void
+    {
+        $this->assertTrue(Validator::make(['name' => 'holmes'], ['name' => new UniqueHashed('users', 'firstname')->whereNotNull('id')])->fails());
+        $this->assertTrue(Validator::make(['name' => 'moriarty'], ['name' => new UniqueHashed('users', 'firstname')->whereNotNull('id')])->passes());
+        $this->assertTrue(Validator::make(['name' => 'holmes'], ['name' => new ExistsHashed('users', 'firstname')->whereNotNull('id')])->passes());
+        $this->assertTrue(Validator::make(['name' => 'moriarty'], ['name' => new ExistsHashed('users', 'firstname')->whereNotNull('id')])->fails());
+    }
+
     public function test_hash_suffix_is_added_only_when_needed(): void
     {
         $this->assertStringContainsString(',firstname_hash,', (string) new UniqueHashed('users', 'firstname'));
