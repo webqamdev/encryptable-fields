@@ -2,6 +2,10 @@
 
 All notable changes to `encryptable-fields` will be documented in this file
 
+## [4.1.1](https://github.com/webqamdev/encryptable-fields/compare/4.1.0...4.1.1) - 2026-11-30
+
+- Fix hashed and encrypted `Unique` / `Exists` rules ignoring their flag since Laravel 13.43 (rule query conditions)
+
 ## [4.1.0](https://github.com/webqamdev/encryptable-fields/compare/4.0.0...4.1.0) - 2026-11-10
 
 Breaking changes, see [UPGRADE.md](UPGRADE.md).
